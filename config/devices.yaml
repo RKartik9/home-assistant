@@ -1,0 +1,18 @@
+# One entry per relay channel. `node` must match NODE_ID in the ESP32 firmware,
+# `channel` is the relay number 1..8.
+# type: light | fan | switch
+# aliases: other names you may say, in English, Hinglish or Devanagari.
+rooms:
+  bedroom:     {name: Bedroom,     aliases: [bed room, बेडरूम]}
+  hall:        {name: Hall,        aliases: [living room, drawing room, हॉल]}
+  kitchen:     {name: Kitchen,     aliases: [rasoi, किचन, रसोई]}
+
+devices:
+  - {id: bedroom_light,  name: Bedroom Light,  type: light,  room: bedroom, node: esp32-01, channel: 1, aliases: [bedroom ki light, bedroom batti]}
+  - {id: bedroom_fan,    name: Bedroom Fan,    type: fan,    room: bedroom, node: esp32-01, channel: 2, aliases: [bedroom pankha]}
+  - {id: bedside_lamp,   name: Bedside Lamp,   type: light,  room: bedroom, node: esp32-01, channel: 3, aliases: [lamp, night lamp]}
+  - {id: hall_light,     name: Hall Light,     type: light,  room: hall,    node: esp32-01, channel: 4, aliases: [tube light, tubelight]}
+  - {id: hall_fan,       name: Hall Fan,       type: fan,    room: hall,    node: esp32-01, channel: 5, aliases: [hall pankha]}
+  - {id: tv_socket,      name: TV Socket,      type: switch, room: hall,    node: esp32-01, channel: 6, aliases: [tv, television]}
+  - {id: kitchen_light,  name: Kitchen Light,  type: light,  room: kitchen, node: esp32-01, channel: 7, aliases: []}
+  - {id: kitchen_fan,    name: Kitchen Exhaust, type: fan,   room: kitchen, node: esp32-01, channel: 8, aliases: [exhaust, chimney fan]}

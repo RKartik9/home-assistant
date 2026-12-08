@@ -1,0 +1,19 @@
+# systemd *user* service (so the hub can use your microphone/speakers).
+# Install:
+#   mkdir -p ~/.config/systemd/user && cp deploy/smarthome.service ~/.config/systemd/user/
+#   systemctl --user daemon-reload && systemctl --user enable --now smarthome
+#   sudo loginctl enable-linger $USER     # keep running when you're logged out
+# Logs: journalctl --user -u smarthome -f
+[Unit]
+Description=DIY Smart Home hub
+After=network-online.target pipewire.service pulseaudio.service
+
+[Service]
+Type=simple
+WorkingDirectory=%h/work/home-assistant/hub
+ExecStart=%h/work/home-assistant/hub/.venv/bin/python -m smarthome
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=default.target
