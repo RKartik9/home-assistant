@@ -1,0 +1,50 @@
+# Smart home hub settings. Secrets can also come from environment variables
+# (SMARTHOME_MQTT_PASSWORD, SMARTHOME_GOOGLE_CLIENT_SECRET, SMARTHOME_GOOGLE_LINK_PIN).
+
+mqtt:
+  host: 127.0.0.1
+  port: 1883
+  username: hub
+  password: change-me          # real value goes in config/secrets.yaml (git-ignored) or SMARTHOME_MQTT_PASSWORD
+  base_topic: home
+
+api:
+  host: 0.0.0.0                # dashboard reachable from phones on your LAN
+  port: 8123
+
+voice:
+  enabled: true
+  input_device: null           # null = system default mic; see: python -m smarthome.voice.check --list
+  wake_word: hey buddy          # any phrase ("hey buddy", "ok house") or a built-in: hey_jarvis, alexa, hey_mycroft, hey_rhasspy
+  wake_threshold: 0.4
+  stt_model: small             # tiny | base | small | medium  (bigger = more accurate, slower)
+  stt_device: cpu              # cpu | cuda
+  stt_compute_type: int8       # int8 on CPU, float16 on CUDA
+  language: null               # null = auto-detect (English/Hindi); or "en" / "hi"
+  max_command_seconds: 8
+  end_silence_ms: 700          # how long a pause ends your command (lower = faster, may cut you off)
+  tts:
+    enabled: true
+    voice_model: models/piper/en_US-lessac-medium.onnx   # path relative to the project root
+    voice_model_hi: models/piper/hi_IN-pratham-medium.onnx  # Hindi replies (female: hi_IN-priyamvada-medium)
+  beep: true                   # used only when wake_reply is false
+  wake_reply: true             # answer the wake word out loud
+  wake_reply_en: "Yes?"
+  wake_reply_hi: "हाँ जी?"
+  default_reply_language: hi   # until you give the first command; then replies follow your language
+
+bridges:
+  # Local Alexa support: the hub pretends to be a Philips Hue bridge on your LAN.
+  # Echo devices then find every device with "Alexa, discover devices". No cloud/skill needed.
+  alexa_hue:
+    enabled: false
+    port: 80                   # Echo only talks to port 80 (see README for permissions)
+    advertise_ip: null         # null = auto-detect the PC's LAN IP
+
+  # Google Home: cloud-to-cloud Smart Home fulfillment (needs public HTTPS; see README).
+  google_home:
+    enabled: false
+    project_id: your-google-project-id
+    client_id: smarthome-google
+    client_secret: change-me   # or SMARTHOME_GOOGLE_CLIENT_SECRET
+    link_pin: "000000"         # PIN asked on the account-linking page (SMARTHOME_GOOGLE_LINK_PIN)

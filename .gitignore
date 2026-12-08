@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+mosquitto/config/passwd
+firmware/esp32-relay/include/secrets.h
+firmware/esp32-relay/.pio/
+models/
+config/secrets.yaml
+
+# local data and secrets
+data/
+mosquitto/credentials.txt
+mosquitto/data/
+mosquitto/log/
+
+# web app
+ui/node_modules/
+ui/dist/

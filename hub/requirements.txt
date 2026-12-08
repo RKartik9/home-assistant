@@ -1,0 +1,8 @@
+# Core hub (MQTT, API, dashboard, intent engine, bridges)
+fastapi>=0.110
+uvicorn[standard]>=0.29
+aiomqtt>=2.0,<3
+pydantic>=2.5
+PyYAML>=6.0
+rapidfuzz>=3.6
+reportlab>=4.0            # PDF reports
